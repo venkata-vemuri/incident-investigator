@@ -1,0 +1,183 @@
+{
+ "id": "bad_deploy",
+ "title": "5xx errors after a release",
+ "alert": "ALERT api-5xx-rate: 5xx error rate above 5% for 10 minutes on service api (fired 14:27).",
+ "logs": [
+  {
+   "ts": "14:01:10",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 2ms"
+  },
+  {
+   "ts": "14:09:44",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 3ms"
+  },
+  {
+   "ts": "14:19:12",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 2ms"
+  },
+  {
+   "ts": "14:11:58",
+   "level": "INFO",
+   "service": "api",
+   "message": "starting api v2.3.1 pool_size=5"
+  },
+  {
+   "ts": "14:13:20",
+   "level": "ERROR",
+   "service": "api",
+   "message": "timeout waiting for connection from pool (pool_size=5, waiting=41)"
+  },
+  {
+   "ts": "14:15:02",
+   "level": "ERROR",
+   "service": "api",
+   "message": "timeout waiting for connection from pool (pool_size=5, waiting=57)"
+  },
+  {
+   "ts": "14:18:31",
+   "level": "WARN",
+   "service": "api",
+   "message": "request GET /orders took 5012ms"
+  },
+  {
+   "ts": "14:21:09",
+   "level": "ERROR",
+   "service": "api",
+   "message": "timeout waiting for connection from pool (pool_size=5, waiting=63)"
+  },
+  {
+   "ts": "14:24:40",
+   "level": "ERROR",
+   "service": "api",
+   "message": "HTTP 503 returned to client: upstream pool exhausted"
+  },
+  {
+   "ts": "14:20:15",
+   "level": "INFO",
+   "service": "postgres",
+   "message": "connections in use: 6 of 100"
+  }
+ ],
+ "metrics": {
+  "error_rate_pct": [
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   0.3,
+   1.7,
+   3.1,
+   4.5,
+   5.9,
+   7.3,
+   8.7,
+   10.1,
+   11.5,
+   12.9,
+   14.3,
+   15.7,
+   17.1,
+   18,
+   18,
+   18,
+   18,
+   18,
+   18
+  ],
+  "latency_ms": [
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   120,
+   420,
+   720,
+   1020,
+   1320,
+   1620,
+   1920,
+   2220,
+   2520,
+   2820,
+   3120,
+   3420,
+   3720,
+   4020,
+   4320,
+   4620,
+   4920,
+   5000,
+   5000
+  ],
+  "db_connections": [
+   22,
+   22,
+   22,
+   22,
+   22,
+   22,
+   22,
+   22,
+   22,
+   22,
+   22,
+   22,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6,
+   6
+  ]
+ },
+ "deploys": [
+  {
+   "when": "today 14:12",
+   "service": "api",
+   "version": "v2.3.1",
+   "by": "ci",
+   "note": "config: reduce database connection pool size from 50 to 5"
+  }
+ ],
+ "root_cause": {
+  "id": "bad_deploy",
+  "summary": "Release v2.3.1 cut the database connection pool from 50 to 5.",
+  "keywords": [
+   "v2.3.1",
+   "connection pool",
+   "pool size"
+  ]
+ }
+}

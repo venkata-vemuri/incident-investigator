@@ -1,0 +1,169 @@
+{
+ "id": "connection_exhaustion",
+ "title": "Database errors under load",
+ "alert": "ALERT db-connections: database connections at 100 of 100 (fired 14:20).",
+ "logs": [
+  {
+   "ts": "14:01:10",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 2ms"
+  },
+  {
+   "ts": "14:09:44",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 3ms"
+  },
+  {
+   "ts": "14:19:12",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 2ms"
+  },
+  {
+   "ts": "14:08:01",
+   "level": "WARN",
+   "service": "payment-worker",
+   "message": "payment gateway timeout, retry attempt 3/10"
+  },
+  {
+   "ts": "14:09:12",
+   "level": "WARN",
+   "service": "payment-worker",
+   "message": "payment gateway timeout, retry attempt 5/10"
+  },
+  {
+   "ts": "14:12:30",
+   "level": "ERROR",
+   "service": "api",
+   "message": "FATAL: too many connections for role app"
+  },
+  {
+   "ts": "14:13:02",
+   "level": "ERROR",
+   "service": "api",
+   "message": "FATAL: too many connections for role app"
+  },
+  {
+   "ts": "14:15:44",
+   "level": "WARN",
+   "service": "payment-worker",
+   "message": "payment gateway timeout, retry attempt 9/10"
+  },
+  {
+   "ts": "14:17:20",
+   "level": "ERROR",
+   "service": "api",
+   "message": "FATAL: too many connections for role app"
+  }
+ ],
+ "metrics": {
+  "db_connections": [
+   30,
+   35,
+   40,
+   45,
+   50,
+   55,
+   60,
+   65,
+   70,
+   75,
+   80,
+   85,
+   90,
+   95,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100,
+   100
+  ],
+  "requests_per_min": [
+   900,
+   900,
+   900,
+   900,
+   900,
+   900,
+   900,
+   900,
+   1160,
+   1420,
+   1680,
+   1940,
+   2200,
+   2460,
+   2720,
+   2980,
+   3240,
+   3500,
+   3760,
+   4020,
+   4280,
+   4540,
+   4800,
+   5060,
+   5320,
+   5580,
+   5840,
+   6100,
+   6360,
+   6620
+  ],
+  "error_rate_pct": [
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   0.5,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9,
+   9
+  ]
+ },
+ "deploys": [],
+ "root_cause": {
+  "id": "connection_exhaustion",
+  "summary": "payment-worker retries piled up and used all 100 database connections.",
+  "keywords": [
+   "too many connections",
+   "retry",
+   "connections"
+  ]
+ }
+}

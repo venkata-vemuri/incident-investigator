@@ -1,0 +1,177 @@
+{
+ "id": "memory_leak",
+ "title": "Pods restarting repeatedly",
+ "alert": "ALERT worker-restarts: pod worker-7d9 restarted 4 times in 30 minutes (fired 14:27).",
+ "logs": [
+  {
+   "ts": "14:01:10",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 2ms"
+  },
+  {
+   "ts": "14:09:44",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 3ms"
+  },
+  {
+   "ts": "14:19:12",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 2ms"
+  },
+  {
+   "ts": "14:08:02",
+   "level": "WARN",
+   "service": "worker",
+   "message": "heap usage 1.1GB of 2GB limit"
+  },
+  {
+   "ts": "14:16:40",
+   "level": "WARN",
+   "service": "worker",
+   "message": "heap usage 1.6GB of 2GB limit"
+  },
+  {
+   "ts": "14:20:05",
+   "level": "ERROR",
+   "service": "kubelet",
+   "message": "container worker OOMKilled, exit code 137"
+  },
+  {
+   "ts": "14:20:30",
+   "level": "INFO",
+   "service": "kubelet",
+   "message": "container worker restarted (restart count 3)"
+  },
+  {
+   "ts": "14:26:12",
+   "level": "ERROR",
+   "service": "kubelet",
+   "message": "container worker OOMKilled, exit code 137"
+  },
+  {
+   "ts": "14:26:40",
+   "level": "INFO",
+   "service": "kubelet",
+   "message": "container worker restarted (restart count 4)"
+  }
+ ],
+ "metrics": {
+  "memory_mb": [
+   400,
+   485,
+   570,
+   655,
+   740,
+   825,
+   910,
+   995,
+   1080,
+   1165,
+   1250,
+   1335,
+   1420,
+   1505,
+   1590,
+   1675,
+   1760,
+   1845,
+   1930,
+   2015,
+   400,
+   485,
+   570,
+   655,
+   740,
+   825,
+   910,
+   995,
+   1080,
+   1165
+  ],
+  "cpu_pct": [
+   35,
+   36,
+   37,
+   35,
+   36,
+   37,
+   35,
+   36,
+   37,
+   35,
+   36,
+   37,
+   35,
+   36,
+   37,
+   35,
+   36,
+   37,
+   35,
+   36,
+   37,
+   35,
+   36,
+   37,
+   35,
+   36,
+   37,
+   35,
+   36,
+   37
+  ],
+  "error_rate_pct": [
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4
+  ]
+ },
+ "deploys": [
+  {
+   "when": "two days ago 10:30",
+   "service": "worker",
+   "version": "v1.9.0",
+   "by": "ci",
+   "note": "bump base image"
+  }
+ ],
+ "root_cause": {
+  "id": "memory_leak",
+  "summary": "The worker leaks memory until the 2GB limit and is OOMKilled (exit 137).",
+  "keywords": [
+   "memory",
+   "oomkilled",
+   "137"
+  ]
+ }
+}

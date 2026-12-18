@@ -1,0 +1,140 @@
+{
+ "id": "dns_failure",
+ "title": "Payments calls failing",
+ "alert": "ALERT payments-errors: calls to payments.internal failing (fired 14:20).",
+ "logs": [
+  {
+   "ts": "14:01:10",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 2ms"
+  },
+  {
+   "ts": "14:09:44",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 3ms"
+  },
+  {
+   "ts": "14:19:12",
+   "level": "INFO",
+   "service": "api",
+   "message": "GET /healthz 200 2ms"
+  },
+  {
+   "ts": "14:08:15",
+   "level": "ERROR",
+   "service": "web",
+   "message": "dial tcp: lookup payments.internal: no such host"
+  },
+  {
+   "ts": "14:09:02",
+   "level": "ERROR",
+   "service": "web",
+   "message": "dial tcp: lookup payments.internal: no such host"
+  },
+  {
+   "ts": "14:15:40",
+   "level": "ERROR",
+   "service": "web",
+   "message": "dial tcp: lookup payments.internal: no such host"
+  },
+  {
+   "ts": "14:16:05",
+   "level": "WARN",
+   "service": "coredns",
+   "message": "upstream resolver 10.0.0.2 timeout"
+  },
+  {
+   "ts": "14:22:11",
+   "level": "ERROR",
+   "service": "web",
+   "message": "dial tcp: lookup payments.internal: no such host"
+  }
+ ],
+ "metrics": {
+  "error_rate_pct": [
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   0.4,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27,
+   27
+  ],
+  "cpu_pct": [
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30,
+   30
+  ]
+ },
+ "deploys": [
+  {
+   "when": "today 11:05",
+   "service": "web",
+   "version": "v5.1.0",
+   "by": "ci",
+   "note": "UI copy change on the checkout page"
+  }
+ ],
+ "root_cause": {
+  "id": "dns_failure",
+  "summary": "DNS lookups for payments.internal fail (resolver timeouts).",
+  "keywords": [
+   "dns",
+   "no such host",
+   "lookup",
+   "resolver"
+  ]
+ }
+}
