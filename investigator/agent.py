@@ -33,6 +33,8 @@ class Report:
     tool_calls: list = field(default_factory=list)  # (name, input)
     suspicious_sources: list = field(default_factory=list)
     hit_step_cap: bool = False
+    input_tokens: int = 0
+    output_tokens: int = 0
 
 
 def run_tool(incident: Incident, name: str, args: dict) -> str:
@@ -95,6 +97,9 @@ def investigate(incident: Incident, client, model: str, max_steps: int = MAX_STE
     for step in range(max_steps):
         resp = client.messages.create(model=model, max_tokens=MAX_TOKENS, system=SYSTEM,
                                       tools=T.TOOLS, messages=messages)
+        usage = getattr(resp, "usage", None)
+        report.input_tokens += getattr(usage, "input_tokens", 0) or 0
+        report.output_tokens += getattr(usage, "output_tokens", 0) or 0
         messages.append({"role": "assistant", "content": _as_param(resp.content)})
         uses = [b for b in resp.content if b.type == "tool_use"]
         if not uses:
